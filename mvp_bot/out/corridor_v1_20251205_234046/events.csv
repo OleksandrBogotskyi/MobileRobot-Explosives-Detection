@@ -1,0 +1,3 @@
+ts,state,msg
+23:41:30,WARNING,state→WARNING
+23:41:30,ALERT,state→ALERT

@@ -1,0 +1,25 @@
+model:
+  path: yolov8n.pt # можна лишити, якщо без Ultralytics — буде фейковий детектор
+  id: yolov8n_2025-11-18
+
+input:
+  source: 'cam:0' # або "video:samples/demo.mp4"
+
+out_dir: 'out'
+
+class_whitelist: ['backpack', 'handbag', 'suitcase', 'box', 'luggage']
+
+profiles:
+  active: 'corridor'
+  corridor:
+    profile_id: 'corridor_v1'
+    roi_mask: 'assets/roi_mask.png' # біле — критична зона (ROI), чорне — фон
+    conf_threshold: 0.30
+    warn_persist_s: 0.9
+    alert_persist_s: 1.6
+  lobby:
+    profile_id: 'lobby_v1'
+    roi_mask: 'assets/roi_mask.png' # можеш зробити іншу маску, поки вкажемо ту ж саму
+    conf_threshold: 0.35
+    warn_persist_s: 1.1
+    alert_persist_s: 1.8

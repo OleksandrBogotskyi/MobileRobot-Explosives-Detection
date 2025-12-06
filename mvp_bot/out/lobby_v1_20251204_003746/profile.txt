@@ -1,0 +1,2 @@
+profile_id=lobby_v1
+model_id=yolov8n_2025-11-18
